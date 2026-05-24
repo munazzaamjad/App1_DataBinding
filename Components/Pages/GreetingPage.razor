@@ -1,0 +1,31 @@
+@page "/greeting"
+@rendermode InteractiveServer
+
+@* Munazza - 247263 *@
+
+<div class="container mt-4">
+    <h3>Data Binding Demo</h3>
+    <hr />
+
+    <div class="mb-3">
+        <label>Enter Your Name:</label>
+        <input type="text" class="form-control" @bind="userName" />
+    </div>
+
+    @* one way binding - just showing the value *@
+    @if (userName != "")
+    {
+        <p>Hello, <b>@userName</b>! Welcome.</p>
+    }
+
+    <div class="mt-3">
+        <label>Live Preview (updates as you type):</label>
+        <input type="text" class="form-control" @bind="liveInput" @bind:event="oninput" />
+        <p class="mt-1">You typed: @liveInput</p>
+    </div>
+</div>
+
+@code {
+    string userName = "";
+    string liveInput = "";
+}
